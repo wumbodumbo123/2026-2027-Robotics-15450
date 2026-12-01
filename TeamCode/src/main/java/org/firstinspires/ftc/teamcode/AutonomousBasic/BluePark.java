@@ -1,15 +1,17 @@
 package org.firstinspires.ftc.teamcode.AutonomousBasic;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.onbotjava.handlers.objbuild.WaitForBuild;
 import org.firstinspires.ftc.teamcode.lib.MecanumDrive;
 
 @Autonomous(group = "Auto", name = "BluePark")
-public class BluePark extends OpMode {
+public class BluePark extends LinearOpMode {
 
-    MecanumDrive Drive = new MecanumDrive();
+    MecanumDrive drive = new MecanumDrive();
 
     private enum State {
         Drive1,
@@ -26,57 +28,20 @@ public class BluePark extends OpMode {
     private ElapsedTime time = new ElapsedTime();
 
     @Override
-    public void init() {
-        Drive.init(hardwareMap);
-    }
+    public void runOpMode() {
 
-    @Override
-    public void start() {
-        time.reset();
-    }
+        drive.init(hardwareMap);
 
-    @Override
-    public void loop() {
+        waitForStart();
 
-        AutoLoop();
-
-    }
-
-    public void AutoLoop() {
-
-        switch (state) {
-            case Drive1:
-                Drive.drive(1,0,0);
-                state = State.Wait1;
-                ;;
-            case Wait1:
-                if (time.seconds() > 0.4) {
-                    time.reset();
-                    state = State.Stop1;
-                }
-                ;;
-            case Stop1:
-                Drive.drive(0,0,0);
-                ;;
-            case Wait2:
-                if (time.seconds() > 1) {
-                    time.reset();
-                    state = State.Drive2;
-                }
-                ;;
-            case Drive2:
-                Drive.drive(-1,0,0);
-                state = State.Wait3;
-                ;;
-            case Wait3:
-                if (time.seconds() > 0.4) {
-                    time.reset();
-                    state = State.Stop2;
-                }
-                ;;
-            case Stop2:
-                Drive.drive(0,0,0);
-                ;;
-        }
+        drive.drive(1, 0, 0);
+        sleep(400);
+        drive.drive(0, 0, 0);
+        sleep(1000);
+        drive.drive(0,0,-1);
+        sleep(50);
+        drive.drive(-1, 0, 0);
+        sleep(400);
+        drive.drive(0, 0, 0);
     }
 }

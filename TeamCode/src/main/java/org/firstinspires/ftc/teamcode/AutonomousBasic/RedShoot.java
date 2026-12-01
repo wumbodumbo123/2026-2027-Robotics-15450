@@ -3,24 +3,25 @@ package org.firstinspires.ftc.teamcode.AutonomousBasic;
 import static java.lang.Thread.sleep;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.lib.MecanumDrive;
 
 @Autonomous(group = "Auto", name = "RedShoot")
-public class RedShoot extends OpMode {
+public class RedShoot extends LinearOpMode {
 
-    MecanumDrive Drive = new MecanumDrive();
+    MecanumDrive drive = new MecanumDrive();
 
     private enum State {
         Drive1,
-        Stop1,
         Wait1,
-        Shoot,
+        Stop1,
         Wait2,
-        Stop2,
+        Drive2,
         Wait3,
+        Stop2,
     }
 
     private State state = State.Drive1;
@@ -28,60 +29,25 @@ public class RedShoot extends OpMode {
     private ElapsedTime time = new ElapsedTime();
 
     @Override
-    public void init() {
-        Drive.init(hardwareMap);
-    }
+    public void runOpMode() {
 
-    @Override
-    public void start() {
-        time.reset();
-    }
+        drive.init(hardwareMap);
 
-    @Override
-    public void loop() {
+        waitForStart();
 
-        AutoLoop();
-
-    }
-
-    public void AutoLoop() {
-
-        switch (state) {
-            case Drive1:
-                Drive.drive(0, 1, 0);
-                state = State.Wait1;
-                ;;
-            case Wait1:
-                if (time.seconds() > 0.4) {
-                    state = State.Stop1;
-                    time.reset();
-                }
-                ;;
-            case Stop1:
-                Drive.drive(0,0,0);
-                state = State.Wait2;
-                ;;
-            case Wait2:
-                if (time.seconds() > 1) {
-                    time.reset();
-                    state = State.Shoot;
-                }
-                ;;
-            case Shoot:
-                Drive.LauncherPower(1);
-                Drive.IntakePower(1);
-                state = State.Wait3;
-                ;;
-            case Wait3:
-                if (time.seconds() > 1) {
-                    state = State.Stop2;
-                    time.reset();
-                }
-                ;;
-            case Stop2:
-                    Drive.LauncherPower(0);
-                    Drive.IntakePower(0);
-                ;;
-        }
+        drive.drive(1, 0, 0);
+        sleep(550);
+        drive.drive(0, 0, 0);
+        sleep(1000);
+        drive.drive(0,0,-1);
+        sleep(320);
+        drive.drive(0, 0, 0);
+        drive.IntakeBack.setPower(1);
+        drive.IntakeFront.setPower(1);
+        drive.Launcher.setPower(1);
+        sleep(5000);
+        drive.IntakeBack.setPower(0);
+        drive.IntakeFront.setPower(0);
+        drive.Launcher.setPower(0);
     }
 }

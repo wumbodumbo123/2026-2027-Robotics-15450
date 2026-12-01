@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.lib;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -31,13 +32,13 @@ public class MecanumDrive {
         //set reverse if needed
         leftBack.setDirection(DcMotorEx.Direction.FORWARD);
         leftFront.setDirection(DcMotorEx.Direction.FORWARD);
-        rightBack.setDirection(DcMotorEx.Direction.FORWARD);
-        rightFront.setDirection(DcMotorEx.Direction.FORWARD);
+        rightBack.setDirection(DcMotorEx.Direction.REVERSE);
+        rightFront.setDirection(DcMotorEx.Direction.REVERSE);
 
-        Launcher.setDirection(DcMotorEx.Direction.FORWARD);
+        Launcher.setDirection(DcMotorEx.Direction.REVERSE);
 
         IntakeBack.setDirection(DcMotorEx.Direction.FORWARD);
-        IntakeFront.setDirection(DcMotorEx.Direction.FORWARD);
+        IntakeFront.setDirection(DcMotorEx.Direction.REVERSE);
 
         //create imu
         imu = hwMap.get(IMU.class, "imu");
