@@ -57,7 +57,7 @@ public class DriveOpMode extends OpMode {
     public void ShootingLoop() {
 
         if (gamepad2.aWasPressed()) {
-            drive.LauncherPower(0.7);
+            drive.LauncherPower(0.8);
             drive.IntakeBack.setPower(1);
         }
 
