@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.lib.MecanumDrive;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(group = "Auto", name = "TestAuto")
+@Autonomous(group = "Auto", name = "BlueParkShootSide")
 public class TestAuto extends OpMode {
 
     private Follower follower;
@@ -35,12 +35,11 @@ public class TestAuto extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
 
-        Command path = sequential(
+        Scheduler.schedule(sequential(
                 follow(follower, GoTo()),
                 follow(follower, middle()),
                 follow(follower, end())
-        );
-
+        ));
     }
 
     public void loop() {
